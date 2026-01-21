@@ -1,44 +1,44 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-.container{
+
+.container {
     width: 100%;
     min-height: 100vh;
     background-image: url("wallhaven-q28v7r.jpg");
+    background-size: cover;
+    background-position: center;
     padding: 10px;
+    display: flex;
+    justify-content: center;
 }
 
-.todo-app{
+.todo-app {
     width: 100%;
-    background: linear-gradient(135deg, #4e085f,#153677);
+    background: linear-gradient(135deg, #4e085f, #153677);
     max-width: 540px;
-    /* background: #fff; */
-    margin: 100px auto 20px;
+    margin-top: 100px;
     padding: 40px 30px 70px;
     border-radius: 20px;
-    box-shadow: 10px 10px 15px;
+    box-shadow: 10px 10px 15px rgba(0,0,0,0.3);
+    height: fit-content;
 }
-.todo-app h2{
+
+.todo-app h2 {
     color: rgb(12, 238, 185);
     display: flex;
     align-items: center;
+    justify-content: center;
     margin-bottom: 20px;
     font-size: 40px;
-    justify-content: center;
     font-family: "Geist Mono", monospace;
-    font-weight: 300px;
+    font-weight: 300;
 }
 
-.todo-app h2 img{
-    width: 30px;
-    margin-left: 10px;
-
-}
-
-.row{
-    display:flex;
+.row {
+    display: flex;
     align-items: center;
     justify-content: space-between;
     background: #edeef0;
@@ -47,7 +47,7 @@
     margin-bottom: 25px;
 }
 
-input{
+input {
     flex: 1;
     border: none;
     outline: none;
@@ -56,10 +56,10 @@ input{
     font-size: 20px;
 }
 
-button{
+#todo-btn {
     border: none;
     outline: none;
-    padding: 16px 50px;
+    padding: 10px 40px;
     background: #ff5945;
     color: #fff;
     font-size: 32px;
@@ -67,34 +67,77 @@ button{
     border-radius: 40px;
 }
 
-ul li{
+ul li {
     list-style: none;
-    font-size: 17px;
-    padding: 12px 8px 12px 50px;
-    user-select: none;
-    cursor: pointer;
-    position: relative;
+    font-size: 18px;
+    padding: 12px 20px;
     color: #edeef0;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+    border-radius: 10px;
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-ul li::before{
-    content: '';
-    position: absolute;
-    height: 28px; 
-    width: 28px;
+.task-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex: 1;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.task-text {
+    flex: 1;
+    text-align: left;
+    word-break: break-all;
+}
+
+.dltBtn {
+    background-color: #ff5945;
+    color: #fff;
+    border: none;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
     border-radius: 50%;
-    background-image: url();
-    background-size: center;
-    background-position: center;
-    top: 12px;
-    left: 8px;
-
-}
-/* ul li.checked{
-    color: #555;
-    text-decoration: line-through;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 10px;
 }
 
-ul li.checked::before{
-    background-image: url();
-} */
+.dltBtn {
+    background-color: #ff5945;
+    color: #fff;
+    border: none;
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media screen and (max-width: 650px) {
+    .todo-app {
+        margin-top: 20px;
+        padding: 20px;
+    }
+    #todo-btn {
+        padding: 10px 25px;
+        font-size: 20px;
+    }
+}
